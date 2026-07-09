@@ -2,7 +2,7 @@ export const portfolioData = {
   hero: {
     name: "Shailesh Pande",
     title: "MERN Stack Developer",
-    tagline: "Building Projects, Creating Impact.",
+    tagline: "Building Solutions, Creating Impact.",
     intro: "Hi, I'm Shailesh Pande, a Computer Engineering student passionate about building full-stack web applications that solve real-world problems. I enjoy creating scalable, user-friendly software using the MERN stack and continuously improving my development skills.",
   },
   about: {
