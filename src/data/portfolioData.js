@@ -123,6 +123,6 @@ export const portfolioData = {
     location: "Pune, Maharashtra, India",
     linkedin: "https://www.linkedin.com/in/shailesh-pande-766641326/",
     github: "https://github.com/shailesh-pande01/",
-    resume: "https://drive.google.com/file/d/1vZcBCa1B7-q-45seX_lrrJ3PXhKLq23n/view?usp=sharing"
+    resume: "https://drive.google.com/file/d/1HjX-afSct8_UXvlckpD_xaMWXOSQABSZ/view?usp=sharing"
   }
 };
