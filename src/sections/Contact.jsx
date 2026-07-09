@@ -1,22 +1,63 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiGithub, FiExternalLink, FiSend, FiCheck } from 'react-icons/fi';
+import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiGithub, FiExternalLink, FiSend, FiCheck, FiAlertCircle, FiLoader } from 'react-icons/fi';
 import { SectionTitle } from '../components/SectionTitle';
 import { portfolioData } from '../data/portfolioData';
+import { emailService } from '../services/emailService';
 
 export function Contact() {
   const { contact } = portfolioData;
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState({});
+  const [isSending, setIsSending] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState(null);
 
-  const handleSubmit = (e) => {
+  const validateForm = () => {
+    const newErrors = {};
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name) newErrors.name = 'Name is required.';
+    
+    if (!email) {
+      newErrors.email = 'Email is required.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      newErrors.email = 'Please enter a valid email address.';
+    }
+    
+    if (!message) newErrors.message = 'Message is required.';
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Here EmailJS or backend integration can be triggered
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    setSubmitError(null);
+    
+    if (!validateForm()) return;
+
+    setIsSending(true);
+
+    try {
+      await emailService.sendContactEmail({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim(),
+      });
+      
+      setIsSubmitted(true);
       setFormData({ name: '', email: '', message: '' });
-    }, 5000);
+      setErrors({});
+      
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch (error) {
+      setSubmitError('Failed to send message. Please check your connection and try again.');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -143,6 +184,13 @@ export function Contact() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {submitError && (
+                    <div className="p-4 bg-red-50 dark:bg-red-900/40 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300 text-sm flex items-start gap-3">
+                      <FiAlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <p>{submitError}</p>
+                    </div>
+                  )}
+
                   <div>
                     <label htmlFor="name" className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                       Your Name
@@ -150,12 +198,15 @@ export function Contact() {
                     <input
                       type="text"
                       id="name"
-                      required
                       value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+                      onChange={(e) => {
+                        setFormData({ ...formData, name: e.target.value });
+                        if (errors.name) setErrors({ ...errors, name: null });
+                      }}
+                      className={`w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border ${errors.name ? 'border-red-500 focus:border-red-600' : 'border-slate-200 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500'} rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-colors`}
                       placeholder="John Doe"
                     />
+                    {errors.name && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.name}</p>}
                   </div>
 
                   <div>
@@ -165,12 +216,15 @@ export function Contact() {
                     <input
                       type="email"
                       id="email"
-                      required
                       value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 transition-colors"
+                      onChange={(e) => {
+                        setFormData({ ...formData, email: e.target.value });
+                        if (errors.email) setErrors({ ...errors, email: null });
+                      }}
+                      className={`w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border ${errors.email ? 'border-red-500 focus:border-red-600' : 'border-slate-200 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500'} rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-colors`}
                       placeholder="john@example.com"
                     />
+                    {errors.email && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.email}</p>}
                   </div>
 
                   <div>
@@ -179,21 +233,34 @@ export function Contact() {
                     </label>
                     <textarea
                       id="message"
-                      required
                       rows={5}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-600 dark:focus:border-blue-500 transition-colors resize-none"
+                      onChange={(e) => {
+                        setFormData({ ...formData, message: e.target.value });
+                        if (errors.message) setErrors({ ...errors, message: null });
+                      }}
+                      className={`w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border ${errors.message ? 'border-red-500 focus:border-red-600' : 'border-slate-200 dark:border-slate-700 focus:border-blue-600 dark:focus:border-blue-500'} rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none transition-colors resize-none`}
                       placeholder="Hi Shailesh, I would like to discuss an internship opportunity..."
                     ></textarea>
+                    {errors.message && <p className="mt-2 text-sm text-red-600 dark:text-red-400">{errors.message}</p>}
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all gap-2 text-base"
+                    disabled={isSending || Object.keys(errors).some(k => errors[k])}
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-xl bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-lg shadow-blue-600/20 hover:shadow-blue-600/30 transition-all gap-2 text-base disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    Send Message
-                    <FiSend className="w-5 h-5" />
+                    {isSending ? (
+                      <>
+                        Sending...
+                        <FiLoader className="w-5 h-5 animate-spin" />
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <FiSend className="w-5 h-5" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}
