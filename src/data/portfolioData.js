@@ -134,7 +134,7 @@ export const portfolioData = {
   education: {
     degree: "Bachelor of Engineering (Computer Engineering)",
     institution: "Smt. Kashibai Navale College of Engineering (SKNCOE), Pune",
-    duration: "2025–2028",
+    duration: "2024–2028",
     cgpa: "9.1"
   },
   contact: {
