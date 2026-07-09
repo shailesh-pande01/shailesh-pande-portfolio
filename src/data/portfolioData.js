@@ -39,38 +39,58 @@ export const portfolioData = {
   projects: [
     {
       id: 1,
-      title: "Airbnb Full-Stack Clone",
-      techStack: "MongoDB • Express.js • Node.js • JWT",
-      description: "Built a full-stack Airbnb-inspired property rental platform with authentication, listing management, bookings, reviews, and secure REST APIs.",
+      title: "Wanderlust – Airbnb Full-Stack Clone",
+      techStack: "React • Node.js • Express.js • MongoDB • JWT",
+      description: "Built a full-stack property rental web application inspired by Airbnb, featuring secure authentication, property listing management, booking workflows, reviews, and responsive user experience.",
       features: [
         "JWT Authentication",
         "Property Listings",
         "Booking System",
-        "Reviews",
-        "MongoDB Database",
-        "REST API"
+        "Reviews & Ratings",
+        "REST APIs",
+        "MongoDB Database"
       ],
-      liveDemo: "#",
-      github: "https://github.com/shailesh-pande01",
+      liveDemo: "https://wanderlust-amber-nu.vercel.app/",
+      github: "https://github.com/shailesh-pande01/Wanderlust",
       placeholderBg: "from-blue-500/20 to-indigo-500/20",
       iconType: "airbnb"
     },
     {
       id: 2,
-      title: "Stray Dog Vaccination & Management System",
-      techStack: "MongoDB • Express.js • React • Node.js • OpenStreetMap • QR Code",
-      description: "Developed a MERN platform that helps NGOs manage stray dog vaccination records using QR codes, GIS mapping, and citizen reporting.",
+      title: "VisionBridge – AI-Powered Accessibility Platform",
+      techStack: "React • Node.js • Express.js • MongoDB • Gemini Vision API • Speech Recognition • Text-to-Speech",
+      description: "Developed an AI-powered MERN web application to assist low-vision individuals using computer vision, voice interaction, and accessibility-focused design. Implemented features including AI surroundings description, smart text reading, object finder, public transport assistant, voice navigation, volunteer assistance, and emergency SOS.",
       features: [
-        "QR Code Tracking",
-        "Vaccination History",
-        "Citizen Reporting",
-        "NGO Dashboard",
-        "GPS Mapping",
-        "Role-based Authentication"
+        "AI Surroundings Description",
+        "Smart Text Reader",
+        "Object Finder",
+        "Public Transport Assistant",
+        "Voice Navigation",
+        "Volunteer Assistance",
+        "Emergency SOS",
+        "Accessibility-First UI"
       ],
-      liveDemo: "#",
-      github: "https://github.com/shailesh-pande01",
+      liveDemo: "https://visionbridge-ai.vercel.app/",
+      github: "https://github.com/shailesh-pande01/visionbridge-ai",
       placeholderBg: "from-emerald-500/20 to-teal-500/20",
+      iconType: "vision"
+    },
+    {
+      id: 3,
+      title: "Smart Stray Dog Management System",
+      techStack: "React • Node.js • Express.js • MongoDB • OpenStreetMap • QR Code",
+      description: "Built a MERN web platform to digitize stray dog vaccination tracking for NGOs and veterinarians using QR codes, GIS mapping, and citizen reporting.",
+      features: [
+        "QR Code Identification",
+        "Vaccination Tracking",
+        "Citizen Reporting",
+        "NGO & Veterinarian Dashboard",
+        "GPS-Based Ward Mapping",
+        "Role-Based Authentication"
+      ],
+      liveDemo: "https://stray-dog-app.vercel.app/",
+      github: "https://github.com/shailesh-pande01/Smart-Stray-Dog-Management-System",
+      placeholderBg: "from-amber-500/20 to-orange-500/20",
       iconType: "dog"
     }
   ],
