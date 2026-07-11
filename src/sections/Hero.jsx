@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail, FiDownload, FiArrowRight } from 'react-icons/fi';
 import { portfolioData } from '../data/portfolioData';
+import profileImg from '../assets/profile.jpg';
 
 export function Hero() {
   const { hero, contact } = portfolioData;
@@ -16,7 +17,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-8"
+            className="lg:col-span-7 space-y-8 order-2 lg:order-1"
           >
             <div className="space-y-4">
               <p className="text-blue-600 dark:text-blue-500 font-semibold tracking-wide uppercase text-sm">
@@ -91,58 +92,20 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Developer Illustration SVG */}
+          {/* Profile Photograph */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center items-center"
+            className="lg:col-span-5 flex justify-center items-center order-1 lg:order-2 mb-8 lg:mb-0"
           >
-            <div className="relative w-full max-w-lg p-6 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-200/50 dark:shadow-none">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-700 mb-6">
-                <div className="flex space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                  <div className="w-3 h-3 rounded-full bg-green-500"></div>
-                </div>
-                <div className="text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-200 dark:bg-slate-700/50 px-3 py-1 rounded-md">
-                  bash - MERN
-                </div>
-              </div>
-
-              {/* Mock Code block */}
-              <div className="font-mono text-xs sm:text-sm space-y-4 text-left overflow-x-auto">
-                <div>
-                  <span className="text-blue-600 dark:text-blue-400">const</span>{' '}
-                  <span className="text-slate-900 dark:text-slate-100">developer</span> = &#123;
-                </div>
-                <div className="pl-4 space-y-2">
-                  <div>
-                    <span className="text-slate-500">name:</span>{' '}
-                    <span className="text-emerald-600 dark:text-emerald-400">'Shailesh Pande'</span>,
-                  </div>
-                  <div>
-                    <span className="text-slate-500">education:</span>{' '}
-                    <span className="text-emerald-600 dark:text-emerald-400">'Computer Engineering'</span>,
-                  </div>
-                  <div>
-                    <span className="text-slate-500">skills:</span> [
-                    <span className="text-amber-600 dark:text-amber-400">'MongoDB'</span>,{' '}
-                    <span className="text-amber-600 dark:text-amber-400">'Express.js'</span>,{' '}
-                    <span className="text-amber-600 dark:text-amber-400">'React'</span>,{' '}
-                    <span className="text-amber-600 dark:text-amber-400">'Node.js'</span>
-                    ],
-                  </div>
-                  <div>
-                    <span className="text-slate-500">passion:</span>{' '}
-                    <span className="text-emerald-600 dark:text-emerald-400">'Building scalable real-world solutions'</span>
-                  </div>
-                </div>
-                <div>&#125;;</div>
-                <div className="pt-4 border-t border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 flex items-center gap-2">
-                  <span className="animate-pulse text-blue-600">❯</span> developer.buildImpact()
-                </div>
-              </div>
+            <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[400px] lg:h-[400px]">
+              <img
+                src={profileImg}
+                alt="Shailesh Pande"
+                loading="lazy"
+                className="w-full h-full object-cover rounded-[2.5rem] border border-slate-200 dark:border-slate-700 shadow-xl shadow-slate-200/50 dark:shadow-slate-900/50 object-center"
+              />
             </div>
           </motion.div>
 
